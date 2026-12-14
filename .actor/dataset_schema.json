@@ -1,0 +1,183 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "index": {
+        "type": "integer",
+        "description": "Zero-based position of the record in the input",
+        "nullable": true,
+        "example": 0
+      },
+      "name": {
+        "type": "string",
+        "description": "Cleaned customer name (trimmed, re-cased if ALL UPPER/lower)",
+        "nullable": true,
+        "example": "Maria Exemplo"
+      },
+      "phoneE164": {
+        "type": "string",
+        "description": "Phone in E.164 format (+55...), with the 9th digit applied when it was missing",
+        "nullable": true,
+        "example": "+5511987654321"
+      },
+      "phoneNational": {
+        "type": "string",
+        "description": "Phone formatted for Brazil, e.g. (11) 98765-4321",
+        "nullable": true,
+        "example": "(11) 98765-4321"
+      },
+      "phoneValid": {
+        "type": "boolean",
+        "description": "Whether the phone is a valid Brazilian number format",
+        "nullable": true,
+        "example": true
+      },
+      "ddd": {
+        "type": "string",
+        "description": "Area code (DDD)",
+        "nullable": true,
+        "example": "11"
+      },
+      "uf": {
+        "type": "string",
+        "description": "State (UF) inferred from the DDD",
+        "nullable": true,
+        "example": "SP"
+      },
+      "region": {
+        "type": "string",
+        "description": "Macro-region inferred from the UF (Norte/Nordeste/Centro-Oeste/Sudeste/Sul)",
+        "nullable": true,
+        "example": "Sudeste"
+      },
+      "phoneType": {
+        "type": "string",
+        "description": "mobile, landline or null",
+        "nullable": true,
+        "example": "mobile"
+      },
+      "missingNinthDigit": {
+        "type": "boolean",
+        "description": "True when an 8-digit mobile was missing the 9th digit",
+        "nullable": true,
+        "example": false
+      },
+      "phoneSuggestedE164": {
+        "type": "string",
+        "description": "Suggested corrected number when the 9th digit was missing",
+        "nullable": true,
+        "example": null
+      },
+      "email": {
+        "type": "string",
+        "description": "Lower-cased e-mail as provided",
+        "nullable": true,
+        "example": "maria.exemplo@exemplo.com.br"
+      },
+      "emailValid": {
+        "type": "boolean",
+        "description": "E-mail syntax validity only (no DNS/MX lookup)",
+        "nullable": true,
+        "example": true
+      },
+      "emailDisposable": {
+        "type": "boolean",
+        "description": "Domain is on the built-in disposable/temporary list",
+        "nullable": true,
+        "example": false
+      },
+      "emailRoleAccount": {
+        "type": "boolean",
+        "description": "Generic role account (contato@, vendas@, info@, ...)",
+        "nullable": true,
+        "example": false
+      },
+      "cep": {
+        "type": "string",
+        "description": "CEP formatted as 00000-000",
+        "nullable": true,
+        "example": "01310-100"
+      },
+      "cepValid": {
+        "type": "boolean",
+        "description": "CEP format validity (8 digits)",
+        "nullable": true,
+        "example": true
+      },
+      "document": {
+        "type": "string",
+        "description": "CPF/CNPJ formatted",
+        "nullable": true,
+        "example": "111.444.777-35"
+      },
+      "documentType": {
+        "type": "string",
+        "description": "CPF, CNPJ or null (detected by length)",
+        "nullable": true,
+        "example": "CPF"
+      },
+      "documentValid": {
+        "type": "boolean",
+        "description": "CPF/CNPJ check-digit validity",
+        "nullable": true,
+        "example": true
+      },
+      "optOut": {
+        "type": "boolean",
+        "description": "Customer opted out or refused consent; must not be contacted",
+        "nullable": true,
+        "example": false
+      },
+      "duplicate": {
+        "type": "boolean",
+        "description": "True for later occurrences of the same phone/e-mail/document",
+        "nullable": true,
+        "example": false
+      },
+      "duplicateGroup": {
+        "type": "string",
+        "description": "Duplicate group id shared by canonical and duplicate rows, or null",
+        "nullable": true,
+        "example": null
+      },
+      "duplicateOf": {
+        "type": "integer",
+        "description": "Index of the canonical (first) record when duplicate, or null",
+        "nullable": true,
+        "example": null
+      },
+      "status": {
+        "type": "string",
+        "description": "valid, invalid, duplicate or opted_out",
+        "nullable": true,
+        "example": "valid"
+      },
+      "reasons": {
+        "type": "array",
+        "description": "Problems found, in PT-BR (empty for valid records)",
+        "nullable": true,
+        "example": [],
+        "items": {
+          "type": "string"
+        }
+      },
+      "warnings": {
+        "type": "array",
+        "description": "Non-blocking warnings in PT-BR (disposable e-mail, missing name, landline, ...)",
+        "nullable": true,
+        "example": [],
+        "items": {
+          "type": "string"
+        }
+      },
+      "whatsappLink": {
+        "type": "string",
+        "description": "Generated https://wa.me link for valid opted-in mobiles only. Link generation only: does not confirm the number exists or has WhatsApp.",
+        "nullable": true,
+        "example": "https://wa.me/5511987654321"
+      }
+    }
+  }
+}
